@@ -1,28 +1,49 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+interface WishListState {
+  itemsByUser: { [userId: string]: any[] };
+}
 
-const initialState = {
-  items: JSON.parse(localStorage.getItem('wishList')) || [],
+const initialState: WishListState = {
+  itemsByUser: JSON.parse(localStorage.getItem("wishListByUser") || "{}"),
 };
 
-export const wishListSlice = createSlice({
-  name: 'wishList',
+const wishListSlice = createSlice({
+  name: "wishList",
   initialState,
   reducers: {
-    addToWishList: (state, action) => {
-      if(state.items.some(item => item.id == action.payload.id)) {
-          
-      }else{
-        state.items.push(action.payload);
-        localStorage.setItem('wishList', JSON.stringify(state.items));
+    // Card-da toggle üçün
+    toggleWishList: (state, action: PayloadAction<{ userId: string; product: any }>) => {
+      const { userId, product } = action.payload;
+      if (!state.itemsByUser[userId]) state.itemsByUser[userId] = [];
+
+      const exists = state.itemsByUser[userId].some((item) => item.id === product.id);
+      if (exists) {
+        state.itemsByUser[userId] = state.itemsByUser[userId].filter((item) => item.id !== product.id);
+      } else {
+        state.itemsByUser[userId].push(product);
       }
+
+      localStorage.setItem("wishListByUser", JSON.stringify(state.itemsByUser));
     },
-    removeFromWishList: (state, action) => {
-      state.items = state.items.filter(item => item.id !== action.payload.id);
-      localStorage.setItem('wishList', JSON.stringify(state.items));
+
+    // Səhifələr üçün ayrıca çıxartma
+    removeFromWishList: (state, action: PayloadAction<{ userId: string; productId: string }>) => {
+      const { userId, productId } = action.payload;
+      if (!state.itemsByUser[userId]) return;
+
+      state.itemsByUser[userId] = state.itemsByUser[userId].filter((item) => item.id !== productId);
+
+      localStorage.setItem("wishListByUser", JSON.stringify(state.itemsByUser));
+    },
+
+    clearWishList: (state, action: PayloadAction<{ userId: string }>) => {
+      const { userId } = action.payload;
+      state.itemsByUser[userId] = [];
+      localStorage.setItem("wishListByUser", JSON.stringify(state.itemsByUser));
     },
   },
 });
 
-export const { addToWishList,removeFromWishList } = wishListSlice.actions;
+export const { toggleWishList, removeFromWishList, clearWishList } = wishListSlice.actions;
 export default wishListSlice.reducer;

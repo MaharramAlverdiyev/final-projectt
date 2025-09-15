@@ -3,7 +3,7 @@ import logo from "../../../Images/logo.png";
 import { CiFacebook } from "react-icons/ci";
 import { SlSocialInstagram } from "react-icons/sl";
 import { LiaTelegram } from "react-icons/lia";
-import { FaTiktok, FaSearch, FaWhatsapp, FaRegHeart } from "react-icons/fa";
+import { FaTiktok, FaSearch, FaRegHeart } from "react-icons/fa";
 import { VscAccount } from "react-icons/vsc";
 import { SlBasket } from "react-icons/sl";
 import { MdKeyboardArrowDown } from "react-icons/md";
@@ -13,6 +13,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getProduct } from '../../../../redux/features/productSlice';
 import { RootState } from '../../../../redux/store';
+import { logout } from '../../../../redux/features/authSlice';
+import { TbLogout } from "react-icons/tb";
 
 interface Product {
     id: string;
@@ -32,25 +34,26 @@ export const Header = () => {
     const products = useSelector((state: RootState) => state.product.products);
     const wishListItems = useSelector((state: RootState) => state.wishList.items);
     const basketItems = useSelector((state: RootState) => state.basket.items);
+    const user = useSelector((state: RootState) => state.auth); // ✅ auth state
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState(""); // Arama sorgusu
+    const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
     const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
 
-    // İlk render sırasında ürünleri çek
     useEffect(() => {
         dispatch(getProduct());
     }, [dispatch]);
 
-    // İlk harfe göre filtreleme
     useEffect(() => {
         const filtered = products.filter((product) =>
-            product.name.toLowerCase().startsWith(searchQuery.toLowerCase()) // İlk harfe göre filtreleme
+            product.name.toLowerCase().startsWith(searchQuery.toLowerCase())
         );
         setFilteredProducts(filtered);
     }, [searchQuery, products]);
 
     return (
         <header>
+            {/* Üst header */}
             <div className="up-header">
                 <div className="up-header-social">
                     <a href=""><CiFacebook /></a>
@@ -66,11 +69,15 @@ export const Header = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Aşağı header */}
             <div className="down-header">
                 <div onClick={() => navigate("/")} className="logo">
                     <img src={logo} alt="" />
                     <h1 className='logo-text'>QARABAGH <br /> PERFUMERY</h1>
                 </div>
+
+                {/* Search bar */}
                 <div className="search-bar-container">
                     <div className="search-bar">
                         <input
@@ -99,34 +106,60 @@ export const Header = () => {
                         </div>
                     )}
                 </div>
-                {/* <div className="whatsapp-number">
-                    <FaWhatsapp className='whatsapp-logo' />
-                    <p className='whatsapp-text'>+994 55 527 53 56</p>
-                </div> */}
+
+                {/* Favorit / Login / Basket */}
                 <div className="login-basket">
                     <div onClick={() => navigate("/wishlist")} className="favorite">
                         <FaRegHeart />
                         <p>Bəyəndiklərim</p>
-                        {wishListItems.length > 0 && (
-                            <div className="count">{wishListItems.length}</div>
-                        )}
+                        {wishListItems?.length > 0 && <div className="count">{wishListItems.length}</div>}
                     </div>
 
-                    <div onClick={() => navigate("/login")} className="login">
-                        <VscAccount />
-                        <p>Hesabım</p>
+                    {/* ✅ Login və istifadəçi adı + drop-down */}
+                    <div className="login-basket" style={{ position: "relative" }}>
+                        <div
+                            onClick={() => user.loggedIn ? setIsUserMenuOpen(!isUserMenuOpen) : navigate("/login")}
+                            style={{ display: "flex", cursor: "pointer" }}
+                        >
+                            <VscAccount />
+                            <p>{user.loggedIn ? user.name : "Hesabım"}</p>
+                        </div>
+
+                        {isUserMenuOpen && user.loggedIn && (
+                            <div className="user-dropdown" style={{
+                                position: "absolute",
+                                top: "70px",
+                                backgroundColor: "#fff",
+                                border: "1px solid #ccc",
+                                borderRadius: "5px",
+                                width: "150px",
+                                zIndex: 100
+                            }}>
+                                <p
+                                    style={{ padding: "10px", cursor: "pointer" }}
+                                    onClick={() => { navigate(`/user/${user.id}`); setIsUserMenuOpen(false); }}
+                                >
+                                    Profilim
+                                </p>
+                                <p
+                                    style={{ padding: "10px", cursor: "pointer", color: "red", display:'flex', alignItems:'center', gap:'10px' }}
+                                    onClick={() => { dispatch(logout()); setIsUserMenuOpen(false); navigate("/login"); }}
+                                >
+                                    Çıxış <TbLogout />
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     <div onClick={() => navigate("/your-basket")} className="basket">
                         <SlBasket />
                         <p>Səbət</p>
-                        {basketItems.length > 0 && (
-                            <div className="countt">{basketItems.length}</div>
-                        )}
+                       {basketItems?.length > 0 && <div className="countt">{basketItems.length}</div>}
                     </div>
                 </div>
-
             </div>
+
+            {/* Navbar */}
             <div className="nav-bar-header">
                 <nav className='navbar-header-two'>
                     <ul>
@@ -137,9 +170,10 @@ export const Header = () => {
                     </ul>
                 </nav>
             </div>
+
+            {/* Brendlər */}
             <div className="nav-bar-header">
                 <p>Brendlər:</p>
-
                 <nav className="navbar-header">
                     <ul className="navbar-header-ul">
                         {menuItems.map((item) => (
@@ -163,10 +197,10 @@ export const Header = () => {
                         ))}
                     </ul>
                 </nav>
-
                 <p>Bütün brendlər</p>
             </div>
 
+            {/* Mobile menu */}
             {isMobileMenuOpen && (
                 <div className="mobile-menu">
                     <ul>

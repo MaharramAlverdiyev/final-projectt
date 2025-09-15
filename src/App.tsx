@@ -1,4 +1,3 @@
-
 import "./App.css"
 import { useState, useEffect } from "react"
 import gif from './assets/Components/Images/fragrances-logo.gif'
@@ -13,11 +12,10 @@ import AdminPanel from "./assets/Components/Pages/AdminPanel/AdminPanel"
 import Login from "./assets/Components/Pages/Login/Login"
 import Signup from "./assets/Components/Pages/SignUp/SignUp"
 import { Unisex } from "./assets/Components/Pages/Unisex/Unisex"
+import { UserProfile } from "./assets/Components/Pages/UserProfile/UserProfile"
+import PrivateRoute from "./assets/Components/Pages/PrivateRoute/PrivateRedux"   
 
-
-
-export const App: React.FC = () =>{
-
+export const App: React.FC = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -26,29 +24,43 @@ export const App: React.FC = () =>{
       setLoading(false)
     }, 1200)
   }, [])
+
   return (
     <div className="App">
       {
         loading ?
           <p className="p"><img src={gif} alt="" /></p>
           :
-          <>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<HomePage/>}/>
-                <Route path="/man-category" element={<Man/>}/>
-                <Route path="/woman-category" element={<Woman/>}/>
-                <Route path="/unisex-category" element={<Unisex/>}/>
-                <Route path='/wishList' element={<Wishlist/>}/>
-                <Route path='/your-basket' element={<Basket/>}/>
-                <Route path="/product/:id" element={<DetailPage/>}/>
-                <Route path="/admin" element={<AdminPanel/>}/>
-                <Route path='/login' element={<Login/>}/>
-                <Route path="/SignUp" element={<Signup/>}/>
-              </Routes>
-            </BrowserRouter>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/man-category" element={<Man />} />
+              <Route path="/woman-category" element={<Woman />} />
+              <Route path="/unisex-category" element={<Unisex />} />
+              <Route
+                path='/wishList'
+                element={
+                  <PrivateRoute>
+                    <Wishlist />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path='/your-basket'
+                element={
+                  <PrivateRoute>
+                    <Basket />
+                  </PrivateRoute>
+                }
+              />
 
-          </>
+              <Route path="/detail/:id" element={<DetailPage />} />
+              <Route path="/admin" element={<AdminPanel />} />
+              <Route path='/login' element={<Login />} />
+              <Route path="/SignUp" element={<Signup />} />
+              <Route path="/user/:id" element={<UserProfile />} />
+            </Routes>
+          </BrowserRouter>
       }
     </div>
   )
