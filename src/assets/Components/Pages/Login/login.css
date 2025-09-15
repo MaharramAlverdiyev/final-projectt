@@ -1,0 +1,111 @@
+.card-Section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ 
+  padding: 20px;
+}
+
+.cardd {
+  background-color: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  margin: 30px;
+}
+
+.cardd h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Input types */
+.type {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 8px 12px;
+  background-color: #fafafa;
+}
+
+.input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  padding-left: 10px;
+}
+
+label span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Error & alert styling */
+.alert {
+  margin-top: 5px;
+}
+
+.api-error,
+.success-message {
+  margin-top: 15px;
+}
+
+/* Button */
+.button {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.forgot button {
+  padding: 10px 25px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.forgot button:hover {
+  background-color: #0d47a1;
+}
+
+/* Redirect Sign Up */
+.about {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.sign span {
+  color: #1976d2;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.sign span:hover {
+  color: #0d47a1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .cardd {
+    padding: 25px 20px;
+  }
+}

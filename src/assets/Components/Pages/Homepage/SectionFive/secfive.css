@@ -1,0 +1,37 @@
+.sec-five {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    flex-direction: column;
+    align-items: center;
+}
+.sec-five-center {
+    display: flex;
+    flex-direction: column;
+    width: 50%;  
+    gap: 10px;
+}
+.sec5-title {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif
+}
+.sec5-text{
+    font-family: 'Montserrat' , serif;
+}
+.sec-five-about{
+     text-align: center;
+    padding: 30px;
+    font-size: 36px;
+    font-weight: 700;
+
+
+}
+
+@media (max-width:768px) {
+    .sec-five-center{
+       width: 80%;
+    }
+}
