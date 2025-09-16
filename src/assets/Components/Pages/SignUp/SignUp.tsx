@@ -13,7 +13,7 @@ import WarningIcon from '@mui/icons-material/Warning';
 import CloseIcon from '@mui/icons-material/Close';
 import { Alert, IconButton } from '@mui/joy';
 
-import './Signup.css';
+import './signup.css';
 
 interface FormValues {
   name: string;
