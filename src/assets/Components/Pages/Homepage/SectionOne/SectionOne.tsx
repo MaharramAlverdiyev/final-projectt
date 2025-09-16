@@ -6,7 +6,7 @@ import img3 from '../../../Images/IMG_3633.jpg';
 import img4 from '../../../Images/IMG_8007.jpg'
 import gif from '../../../Images/WhatsAppVideo2024-08-06at05.46.04-ezgif.com-video-to-gif-converter.gif'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './SectionOne.css';
+import './sectionOne.css';
 
 export const SectionOne = () => {
   return (
