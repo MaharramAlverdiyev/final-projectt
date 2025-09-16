@@ -12,6 +12,7 @@ import WarningIcon from "@mui/icons-material/Warning";
 import CloseIcon from "@mui/icons-material/Close";
 import { CiUser } from "react-icons/ci";
 import { MdLockOutline } from "react-icons/md";
+import './login.css';
 
 const Login = () => {
   const [loginSuccess, setLoginSuccess] = useState<boolean | null>(null);
@@ -51,10 +52,19 @@ const Login = () => {
     <>
       <Header />
       <section className="card-Section">
+        <div className="card-section-center">
+        <div className="about-left">
+          <p>"Qarabagh Perfumery"
+            Azərbaycan-da orijinal və brend ətirlərin satışı
+            "Qarabagh Perfumery" Azərbaycan bazarında illərdir ki, ətirlərin satışı ilə məşğuldur. Sizə və sevdiyiniz insanlar üçün original və yüksək keyfiyyətli etir təqdim edirik. Bütün dünyada tanınmış Giorgio Armani, Christian Dior, Montale, Amouge, Dolce&Gabbana kimi məşhur brendlərin və ən əsası qalıcı ətirlərinin Bakıda İydə perfumery-dən əldə edə bilərsiniz. Bu illər ərzində yığdığımız təcrübə, qazandığımız sertifikatlar 100% orijinal ətir olduğunu sübut edir.
+
+            Ən populyar, yeni və klassik qalıcı ətirlər kişi, qadın, unisex və uşaq üçün geniş formada Sizin üçün təklif edirik. Bahalı və keyfiyyətli parfüm İydə ilə hər bir şəxs üçün əlçatan oldu.
+
+            Təqdim olunan ətirlərin xammalı Fransadan və İsveçrədən birbaşa tədarük olunur, bu o deməkdir ki birbaşa oradaki fabrikdən əldə olunur. Bu fabrikdən hətta dünyadakı bütün tanınmış brendlərin əksəriyyəti də ətirlərin xammalını oradan əldə edir.</p>
+        </div>
         <div className="cardd">
-          <h2>Login</h2>
+          <h2>Hesaba daxil ol !</h2>
           <form onSubmit={handleSubmit}>
-            {/* Email Field */}
             <div className="user-name">
               <label htmlFor="email"><span>E-mail</span></label>
               <div className="input anime">
@@ -153,21 +163,20 @@ const Login = () => {
               </Alert>
             )}
 
-            <div className="button">
-              <button type="submit">LOGIN</button>
+            <div className="forgot">
+              <button type="submit">Daxil ol</button>
             </div>
           </form>
 
           <div className="about">
             <span
-              onClick={() => navigate("/SignUp")}
-              style={{ cursor: "pointer", color: "blue" }}
-            >
-              Or Sign Up
+              onClick={() => navigate("/SignUp")} >
+              Qeydiyyatdan keç !
             </span>
           </div>
         </div>
-      </section>
+      </div>
+    </section >
       <Footer />
     </>
   );

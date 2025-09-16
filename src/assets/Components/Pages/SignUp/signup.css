@@ -1,12 +1,24 @@
-.cardd-signup{
-    display: flex;
-    flex-direction: column;
-}
+/* === Card Section === */
 .card-Section {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 30px;
+  width: 100%;
+}
+
+.card-section-center {
+  display: flex;
+  width: 60%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.about-left {
+  width: 56%;
+  padding: 30px;
+  font-weight: 600;
+  border-right: 1px solid black;
+  margin-right: 30px;
 }
 
 .cardd-signup {
@@ -22,8 +34,10 @@
   text-align: center;
   margin-bottom: 25px;
   color: #333;
+  caret-color: transparent; 
 }
 
+/* === Form Fields === */
 .type {
   display: flex;
   flex-direction: column;
@@ -66,17 +80,20 @@ label span {
 
 .forgot button {
   padding: 10px 20px;
-  background-color: #1976d2;
+  background-color: black;
   color: #fff;
-  border: none;
+  border: 1px solid white;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  caret-color: transparent; 
 }
 
 .forgot button:hover {
-  background-color: #125aa0;
+  background-color: white;
+  color: black;
+  border: 1px solid black;
 }
 
 .api-error,
@@ -90,19 +107,80 @@ label span {
 }
 
 .sign span {
-  color: #1976d2;
+  color: black;
   cursor: pointer;
   font-size: 14px;
   transition: color 0.3s ease;
+  caret-color: transparent; 
 }
 
 .sign span:hover {
-  color: #0d47a1;
+  color: gray;
 }
 
-/* Responsive */
+/* === Responsive === */
+@media screen and (max-width: 1024px) {
+  .card-section-center {
+    width: 80%;
+  }
+
+  .about-left {
+    width: 50%;
+    margin-right: 20px;
+    padding: 20px;
+  }
+
+  .cardd-signup {
+    max-width: 380px;
+    padding: 25px 30px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .card-section-center {
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+  .about-left {
+    width: 100%;
+    border-right: none;
+    margin: 0 0 20px 0;
+    padding: 20px;
+  }
+
+  .cardd-signup {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 25px;
+  }
+}
+
 @media screen and (max-width: 480px) {
   .cardd-signup {
-    padding: 25px 20px;
+    padding: 20px 15px;
+  }
+
+  .cardd-signup h2 {
+    font-size: 22px;
+  }
+
+  .input input {
+    font-size: 13px;
+  }
+
+  .forgot button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .sign span {
+    font-size: 12px;
+  }
+
+  .about-left p {
+    font-size: 14px;
+    line-height: 1.4;
   }
 }

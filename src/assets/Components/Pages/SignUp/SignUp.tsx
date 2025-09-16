@@ -54,19 +54,29 @@ const Signup = () => {
     <>
     <Header/>
     <section className="card-Section">
+        <div className="card-section-center">
+        <div className="about-left">
+          <p>"Qarabagh Perfumery"
+            Azərbaycan-da orijinal və brend ətirlərin satışı
+            "Qarabagh Perfumery" Azərbaycan bazarında illərdir ki, ətirlərin satışı ilə məşğuldur. Sizə və sevdiyiniz insanlar üçün original və yüksək keyfiyyətli etir təqdim edirik. Bütün dünyada tanınmış Giorgio Armani, Christian Dior, Montale, Amouge, Dolce&Gabbana kimi məşhur brendlərin və ən əsası qalıcı ətirlərinin Bakıda İydə perfumery-dən əldə edə bilərsiniz. Bu illər ərzində yığdığımız təcrübə, qazandığımız sertifikatlar 100% orijinal ətir olduğunu sübut edir.
+
+            Ən populyar, yeni və klassik qalıcı ətirlər kişi, qadın, unisex və uşaq üçün geniş formada Sizin üçün təklif edirik. Bahalı və keyfiyyətli parfüm İydə ilə hər bir şəxs üçün əlçatan oldu.
+
+            Təqdim olunan ətirlərin xammalı Fransadan və İsveçrədən birbaşa tədarük olunur, bu o deməkdir ki birbaşa oradaki fabrikdən əldə olunur. Bu fabrikdən hətta dünyadakı bütün tanınmış brendlərin əksəriyyəti də ətirlərin xammalını oradan əldə edir.</p>
+        </div>
       <div className="cardd-signup">
-        <h2>Sign Up</h2>
+        <h2>Hesab yarat !</h2>
         <form onSubmit={handleSubmit}>
           <div className="type">
             <div className="user-name">
-              <label htmlFor="name"><span>Username</span></label>
+              <label htmlFor="name"><span>İstifadəçi adı</span></label>
               <div className="input anime">
                 <CiUser />
                 <input
                   type="text"
                   id="name"
                   name="name"
-                  placeholder="Type your username"
+                  placeholder="İstifadəçi adınızı daxil edin "
                   value={values.name}
                   onChange={(e) => {
                     handleChange(e);
@@ -103,7 +113,7 @@ const Signup = () => {
                   type="email"
                   id="email"
                   name="email"
-                  placeholder="Type your email"
+                  placeholder="Emailinizi daxil edin"
                   value={values.email}
                   onChange={(e) => {
                     handleChange(e);
@@ -133,14 +143,14 @@ const Signup = () => {
               )}
             </div>
             <div className="password">
-              <label htmlFor="password"><span>Password</span></label>
+              <label htmlFor="password"><span>Şifrə</span></label>
               <div className="input">
                 <MdLockOutline />
                 <input
                   type="password"
                   id="password"
                   name="password"
-                  placeholder="Type your password"
+                  placeholder="Şifrənizi daxil edin"
                   value={values.password}
                   onChange={(e) => {
                     handleChange(e);
@@ -172,7 +182,7 @@ const Signup = () => {
           </div>
           <div className="button">
             <div className="forgot">
-              <button type="submit">Sign Up</button>
+              <button type="submit">Qeydiyyat</button>
             </div>
           </div>
         </form>
@@ -197,11 +207,12 @@ const Signup = () => {
           <div className="social-media">
            
             <div className="sign">
-              <span onClick={()=>navigate("/Login")}> I'm already a member Log In</span>
+              <span onClick={()=>navigate("/Login")}>Artıq hesabım var. Daxil ol !</span>
              
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
     <Footer/>

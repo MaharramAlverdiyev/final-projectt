@@ -68,7 +68,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  
+  cursor: pointer;
+    caret-color: transparent; 
 }
 .fav-icon {
   font-size: 26px;
@@ -86,6 +87,8 @@
   align-items: center;
   gap: 5px;
   color: white;
+  cursor: pointer;
+  caret-color: transparent; 
 }
 .fav:active{
   background-color: rgb(255, 121, 121);

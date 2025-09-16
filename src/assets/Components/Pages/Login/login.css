@@ -2,8 +2,24 @@
   display: flex;
   justify-content: center;
   align-items: center;
- 
   padding: 20px;
+  gap: 30px;
+  width: 100%;
+}
+
+.card-section-center {
+  display: flex;
+  width: 60%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.about-left {
+  width: 70%;
+  padding: 30px;
+  font-weight: 600;
+  border-right: 1px solid black;
+  margin-right: 30px;
 }
 
 .cardd {
@@ -20,9 +36,9 @@
   text-align: center;
   color: #333;
   margin-bottom: 25px;
+  caret-color: transparent; 
 }
 
-/* Input types */
 .type {
   display: flex;
   flex-direction: column;
@@ -54,7 +70,6 @@ label span {
   color: #333;
 }
 
-/* Error & alert styling */
 .alert {
   margin-top: 5px;
 }
@@ -64,48 +79,110 @@ label span {
   margin-top: 15px;
 }
 
-/* Button */
-.button {
-  margin-top: 25px;
-  text-align: center;
+.forgot {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
 }
 
 .forgot button {
-  padding: 10px 25px;
-  background-color: #1976d2;
-  color: white;
+  padding: 10px 20px;
+  color: #fff;
   border: none;
   border-radius: 6px;
   font-weight: bold;
-  font-size: 15px;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
 
-.forgot button:hover {
-  background-color: #0d47a1;
-}
-
-/* Redirect Sign Up */
 .about {
-  margin-top: 20px;
   text-align: center;
+  padding: 0;
 }
 
-.sign span {
-  color: #1976d2;
+.about span {
+  color: black;
   font-size: 14px;
   cursor: pointer;
   transition: color 0.3s ease;
+  caret-color: transparent; 
 }
 
-.sign span:hover {
-  color: #0d47a1;
+.about span:hover {
+  color: gray;
 }
 
-/* Responsive */
+.password {
+  margin-top: 15px;
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 1024px) {
+  .card-section-center {
+    width: 80%;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .about-left {
+    width: 60%;
+    margin-right: 20px;
+    padding: 20px;
+  }
+
+  .cardd {
+    max-width: 380px;
+    padding: 25px 30px;
+    margin: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-section-center {
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+  }
+
+  .about-left {
+    width: 100%;
+    margin: 0 0 20px 0;
+    border-right: none;
+    padding: 15px 10px;
+  }
+
+  .cardd {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 25px;
+    margin: 10px 0;
+  }
+}
+
 @media (max-width: 480px) {
   .cardd {
-    padding: 25px 20px;
+    padding: 20px 15px;
+  }
+
+  .cardd h2 {
+    font-size: 22px;
+  }
+
+  .input input {
+    font-size: 13px;
+  }
+
+  .forgot button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .about span {
+    font-size: 12px;
+  }
+
+  .about-left p {
+    font-size: 14px;
+    line-height: 1.4;
   }
 }

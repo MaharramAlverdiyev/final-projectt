@@ -3,7 +3,6 @@ import * as yup from "yup";
 const FormLogin = yup.object({
   email: yup
     .string()
-    .email("Düzgün e-mail daxil edin")
     .required("Zəhmət olmasa e-mail daxil edin"),
   password: yup
     .string()
