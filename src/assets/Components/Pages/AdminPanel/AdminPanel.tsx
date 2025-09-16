@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../store'; // Redux Store tiplerini eklemelisiniz.
+import { AppDispatch, RootState } from '../../../redux/app/store'; // Redux Store tiplerini eklemelisiniz.
 import { addProduct, deleteProduct, getProduct, updateProduct } from '../../../redux/features/productSlice';
 import "./adminpanel.css"
 

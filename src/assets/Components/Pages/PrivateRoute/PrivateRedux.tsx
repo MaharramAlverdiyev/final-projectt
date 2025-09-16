@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
-import { RootState } from "../redux/store";
+import { RootState } from "../../../redux/app/store";
 
 interface PrivateRouteProps {
   children: React.ReactNode;

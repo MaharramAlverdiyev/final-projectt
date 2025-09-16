@@ -11,7 +11,7 @@ import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { useDispatch, useSelector } from 'react-redux';
 import { toggleWishList } from '../../../../../redux/features/wishListSlice';
 import { toggleBasket } from '../../../../../redux/features/basketSlice';
-import { RootState } from '../../../../../redux/store';
+import { RootState } from '../../../../../redux/app/store';
 import './card.css';
 
 interface Item {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import '../SectionThree/secthree.css';
 import { getProduct } from '../../../../redux/features/productSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../../../redux/store'; 
+import { RootState } from '../../../../redux/app/store'; 
 import Card from './Card/Card';
 
 

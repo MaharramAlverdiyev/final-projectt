@@ -6,7 +6,7 @@ import { Footer } from '../Homepage/Footer/Footer';
 import { GoDotFill } from 'react-icons/go';
 import './detailpage.css';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../../redux/store';
+import { RootState } from '../../../redux/app/store';
 import { toggleBasket } from '../../../redux/features/basketSlice';
 import { SlBasket } from 'react-icons/sl';
 

@@ -129,7 +129,6 @@ const Login = () => {
                   endDecorator={
                     <IconButton
                       variant="soft"
-                      size="m"
                       color="danger"
                       onClick={() => handleCloseError("password")}
                     >

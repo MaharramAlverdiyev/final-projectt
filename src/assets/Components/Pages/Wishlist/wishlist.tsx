@@ -3,7 +3,7 @@ import { Header } from '../Homepage/Header/Header';
 import { useSelector, useDispatch } from 'react-redux';
 import RecipeReviewCard from '../Homepage/SectionThree/Card/Card';
 import { Footer } from '../Homepage/Footer/Footer';
-import { RootState } from '../../../redux/store';
+import { RootState } from '../../../redux/app/store';
 import { toggleWishList } from '../../../redux/features/wishListSlice';
 import './wishlist.css';
 
