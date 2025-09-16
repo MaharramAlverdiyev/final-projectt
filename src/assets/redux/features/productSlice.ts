@@ -1,10 +1,20 @@
+// src/redux/features/productSlice.ts
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import axios from 'axios';
 
 const API_URL = 'https://672f319c229a881691f220af.mockapi.io/Perfumes';
 
-interface Product {
-  id?: string;
+export interface Product {
+  id: string;
+  name: string;
+  brand: string;
+  category: string;
+  price: number;
+  stock: number;
+  image: string;
+}
+
+export interface NewProduct {
   name: string;
   brand: string;
   category: string;
@@ -30,13 +40,15 @@ export const getProduct = createAsyncThunk<Product[]>('products/fetchProducts', 
   return response.data;
 });
 
+export const addProduct = createAsyncThunk<Product, NewProduct>(
+  'products/addProduct',
+  async (newProduct) => {
+    const response = await axios.post(API_URL, newProduct);
+    return response.data;
+  }
+);
 
-export const addProduct = createAsyncThunk<Product, Product>('products/addProduct', async (newProduct) => {
-  const response = await axios.post(API_URL, newProduct);
-  return response.data;
-});
-
-export const updateProduct = createAsyncThunk<Product, { id: string; updatedProduct: Product }>(
+export const updateProduct = createAsyncThunk<Product, { id: string; updatedProduct: NewProduct }>(
   'products/updateProduct',
   async ({ id, updatedProduct }) => {
     const response = await axios.put(`${API_URL}/${id}`, updatedProduct);

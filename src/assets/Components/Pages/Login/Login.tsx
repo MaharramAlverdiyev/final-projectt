@@ -90,7 +90,6 @@ const Login = () => {
                   endDecorator={
                     <IconButton
                       variant="soft"
-                      size="m"
                       color="danger"
                       onClick={() => handleCloseError("email")}
                     >
@@ -150,7 +149,6 @@ const Login = () => {
                 endDecorator={
                   <IconButton
                     variant="soft"
-                    size="m"
                     color="danger"
                     onClick={() => setLoginSuccess(null)}
                   >

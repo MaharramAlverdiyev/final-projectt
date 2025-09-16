@@ -34,14 +34,14 @@
   text-align: center;
   margin-bottom: 25px;
   color: #333;
-  caret-color: transparent; 
+  caret-color: transparent;
 }
 
 /* === Form Fields === */
 .type {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
 }
 
 .input {
@@ -78,7 +78,7 @@ label span {
   text-align: center;
 }
 
-.forgot button {
+.signup button {
   padding: 10px 20px;
   background-color: black;
   color: #fff;
@@ -87,13 +87,19 @@ label span {
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  caret-color: transparent; 
+  caret-color: transparent;
 }
 
-.forgot button:hover {
+.signup button:hover {
   background-color: white;
   color: black;
   border: 1px solid black;
+}
+
+.signup {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
 }
 
 .api-error,
@@ -111,7 +117,7 @@ label span {
   cursor: pointer;
   font-size: 14px;
   transition: color 0.3s ease;
-  caret-color: transparent; 
+  caret-color: transparent;
 }
 
 .sign span:hover {

@@ -1,18 +1,30 @@
 import React from 'react';
-import { Header } from '../Homepage/Header/Header';
 import { useSelector, useDispatch } from 'react-redux';
 import RecipeReviewCard from '../Homepage/SectionThree/Card/Card';
+import { Header } from '../Homepage/Header/Header';
 import { Footer } from '../Homepage/Footer/Footer';
 import { RootState } from '../../../redux/app/store';
 import { toggleWishList } from '../../../redux/features/wishListSlice';
 import './wishlist.css';
 
-const Wishlist = () => {
+interface ProductType {
+  id: string;
+  name: string;
+  brand?: string;
+  category?: string;
+  price: number;
+  stock?: number;
+  image?: string;
+}
+
+const Wishlist: React.FC = () => {
   const dispatch = useDispatch();
   const user = useSelector((state: RootState) => state.auth);
-  const wishListItems = user.id ? useSelector((state: RootState) => state.wishList.itemsByUser[user.id] ?? []) : [];
 
-  const handleRemoveFromWishList = (item: any) => {
+  const allWishListItems = useSelector((state: RootState) => state.wishList.itemsByUser);
+  const wishListItems: ProductType[] = user.id ? allWishListItems[user.id] ?? [] : [];
+
+  const handleRemoveFromWishList = (item: ProductType) => {
     if (!user.id) return;
     dispatch(toggleWishList({ userId: user.id, product: item }));
   };
@@ -20,7 +32,7 @@ const Wishlist = () => {
   return (
     <>
       <Header />
-      <div className='fav-section'>
+      <div className="fav-section">
         <div className="fav-section-center">
           <h2 style={{ textAlign: "center" }}>Bəyəndiklərim</h2>
           <div className="cards-container">
@@ -29,7 +41,7 @@ const Wishlist = () => {
                 <RecipeReviewCard
                   key={item.id}
                   item={item}
-                  onRemoveWishList={handleRemoveFromWishList} // çıxart düyməsini aktiv edir
+                  onRemoveWishList={handleRemoveFromWishList}
                 />
               ))
             ) : (

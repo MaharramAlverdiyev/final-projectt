@@ -1,26 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../../redux/app/store'; // Redux Store tiplerini eklemelisiniz.
-import { addProduct, deleteProduct, getProduct, updateProduct } from '../../../redux/features/productSlice';
-import "./adminpanel.css"
-
-
-
-interface Product {
-  id?: string;
-  name: string;
-  brand: string;
-  category: string;
-  price: number;
-  stock: number;
-  image: string;
-}
+import { AppDispatch, RootState } from '../../../redux/app/store';
+import { addProduct, deleteProduct, getProduct, updateProduct, Product, NewProduct } from '../../../redux/features/productSlice';
+import "./adminpanel.css";
 
 const AdminPanel: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { products, loading, error } = useSelector((state: RootState) => state.product);
 
-  const [formData, setFormData] = useState<Product>({
+  const [formData, setFormData] = useState<NewProduct>({
     name: '',
     brand: '',
     category: '',
@@ -36,12 +24,13 @@ const AdminPanel: React.FC = () => {
   }, [dispatch]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: name === "price" || name === "stock" ? Number(value) : value });
   };
 
   const handleAddOrUpdate = () => {
     if (editingProduct) {
-      dispatch(updateProduct({ id: editingProduct.id as string, updatedProduct: formData }));
+      dispatch(updateProduct({ id: editingProduct.id, updatedProduct: formData }));
     } else {
       dispatch(addProduct(formData));
     }
@@ -51,7 +40,14 @@ const AdminPanel: React.FC = () => {
 
   const handleEdit = (product: Product) => {
     setEditingProduct(product);
-    setFormData(product);
+    setFormData({
+      name: product.name,
+      brand: product.brand,
+      category: product.category,
+      price: product.price,
+      stock: product.stock,
+      image: product.image,
+    });
   };
 
   const handleDelete = (id: string) => {
@@ -65,48 +61,12 @@ const AdminPanel: React.FC = () => {
     <div>
       <h1>Admin Panel</h1>
       <div>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleInputChange}
-          placeholder="Name"
-        />
-        <input
-          type="text"
-          name="brand"
-          value={formData.brand}
-          onChange={handleInputChange}
-          placeholder="Brand"
-        />
-        <input
-          type="text"
-          name="category"
-          value={formData.category}
-          onChange={handleInputChange}
-          placeholder="Category"
-        />
-        <input
-          type="number"
-          name="price"
-          value={formData.price}
-          onChange={handleInputChange}
-          placeholder="Price"
-        />
-        <input
-          type="number"
-          name="stock"
-          value={formData.stock}
-          onChange={handleInputChange}
-          placeholder="Stock"
-        />
-        <input
-          type="text"
-          name="image"
-          value={formData.image}
-          onChange={handleInputChange}
-          placeholder="Image URL"
-        />
+        <input type="text" name="name" value={formData.name} onChange={handleInputChange} placeholder="Name" />
+        <input type="text" name="brand" value={formData.brand} onChange={handleInputChange} placeholder="Brand" />
+        <input type="text" name="category" value={formData.category} onChange={handleInputChange} placeholder="Category" />
+        <input type="number" name="price" value={formData.price} onChange={handleInputChange} placeholder="Price" />
+        <input type="number" name="stock" value={formData.stock} onChange={handleInputChange} placeholder="Stock" />
+        <input type="text" name="image" value={formData.image} onChange={handleInputChange} placeholder="Image URL" />
         <button onClick={handleAddOrUpdate}>
           {editingProduct ? 'Yenilə' : 'Məhsul əlavə et'} 
         </button>
@@ -132,12 +92,10 @@ const AdminPanel: React.FC = () => {
               <td>{product.category}</td>
               <td>{product.price}</td>
               <td>{product.stock}</td>
-              <td>
-                <img src={product.image} alt={product.name} width="50" />
-              </td>
-              <td className='td-buttons'>
-                <button onClick={() => handleEdit(product)} className='edit'>Düzəlt</button>
-                <button onClick={() => handleDelete(product.id as string)} className='delete'>Sil</button>
+              <td><img src={product.image} alt={product.name} width="50" /></td>
+              <td className="td-buttons">
+                <button onClick={() => handleEdit(product)} className="edit">Düzəlt</button>
+                <button onClick={() => handleDelete(product.id)} className="delete">Sil</button>
               </td>
             </tr>
           ))}

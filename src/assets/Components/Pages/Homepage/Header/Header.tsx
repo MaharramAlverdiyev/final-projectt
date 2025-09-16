@@ -22,10 +22,23 @@ import {
     selectBasketItemsByUser,
     selectUser
 } from '../../../../redux/features/selector';
+import { RootState, AppDispatch } from '../../../../redux/app/store';
+
+// Məhsul tipi
+export interface ProductType {
+    id: string;
+    name: string;
+    brand?: string;
+    category?: string;
+    price: number;
+    stock?: number;
+    image?: string;
+    text?: string;
+}
 
 export const Header = () => {
     const navigate = useNavigate();
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>(); // ✅ düzəliş
     const user = useSelector(selectUser);
     const activeItem = useSelector(selectActiveItem);
     const menuItems = useSelector(selectMenuItems);
@@ -37,10 +50,10 @@ export const Header = () => {
     const [searchQuery, setSearchQuery] = useState("");
 
     useEffect(() => {
-        dispatch(getProduct());
+        dispatch(getProduct()); // ✅ artıq error vermir
     }, [dispatch]);
 
-    const filteredProducts = useMemo(() => {
+    const filteredProducts: ProductType[] = useMemo(() => {
         if (!searchQuery) return [];
         return products.filter(product =>
             product.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -57,8 +70,10 @@ export const Header = () => {
         return () => document.removeEventListener("click", handleClickOutside);
     }, []);
 
-    const handleToggleBasket = (product: any) => {
-        if (user?.id) dispatch(toggleBasket({ userId: user.id, product }));
+    const handleToggleBasket = (product: ProductType) => {
+        if (user?.id) {
+            dispatch(toggleBasket({ userId: user.id, product }));
+        }
     };
 
     return (

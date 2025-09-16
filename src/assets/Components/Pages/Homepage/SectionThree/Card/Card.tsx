@@ -14,29 +14,35 @@ import { toggleBasket } from '../../../../../redux/features/basketSlice';
 import { RootState } from '../../../../../redux/app/store';
 import './card.css';
 
-interface Item {
+interface ProductType {
   id: string;
   name: string;
-  brand: string;
-  category: string | { name: string };
+  brand?: string;
+  category?: string;
   price: number;
-  stock: number;
-  image: string;
+  stock?: number;
+  image?: string;
   text?: string;
 }
 
 interface Props {
-  item: Item;
-  onRemoveBasket?: (item: Item) => void;
-  onRemoveWishList?: (item: Item) => void;
+  item: ProductType;
+  onRemoveWishList?: (item: ProductType) => void;
+  onRemoveBasket?: (item: ProductType) => void;
 }
 
-const RecipeReviewCard: React.FC<Props> = ({ item, onRemoveBasket, onRemoveWishList }) => {
+const RecipeReviewCard: React.FC<Props> = ({ item, onRemoveWishList, onRemoveBasket }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector((state: RootState) => state.auth);
-  const wishListItems = user.id ? useSelector((state: RootState) => state.wishList.itemsByUser[user.id] ?? []) : [];
-  const basketItems = user.id ? useSelector((state: RootState) => state.basket.itemsByUser[user.id] ?? []) : [];
+
+  const wishListItems = useSelector((state: RootState) =>
+    user?.id ? state.wishList.itemsByUser[user.id] ?? [] : []
+  );
+
+  const basketItems = useSelector((state: RootState) =>
+    user?.id ? state.basket.itemsByUser[user.id] ?? [] : []
+  );
 
   const isWished = wishListItems.some(w => w.id === item.id);
   const isBasket = basketItems.some(b => b.id === item.id);
@@ -51,21 +57,15 @@ const RecipeReviewCard: React.FC<Props> = ({ item, onRemoveBasket, onRemoveWishL
     dispatch(toggleBasket({ userId: user.id, product: item }));
   };
 
-  const handleGoToDetail = () => {
-    navigate(`/detail/${item.id}`);
-  };
-
-  const categoryName = typeof item.category === "string" ? item.category : item.category?.name || "";
+  const handleGoToDetail = () => navigate(`/detail/${item.id}`);
 
   return (
     <Card sx={{ maxWidth: 407 }} className="card" style={{ boxShadow: "10px 10px 20px yellow" }}>
-      
-      <CardHeader 
-        title={<span onClick={handleGoToDetail} style={{ cursor: 'pointer' }}>{item.name}</span>} 
-        subheader={item.brand} 
-        className="card-tittle" 
+      <CardHeader
+        title={<span onClick={handleGoToDetail} style={{ cursor: 'pointer' }}>{item.name}</span>}
+        subheader={item.brand}
+        className="card-tittle"
       />
-
       <CardMedia
         component="img"
         image={item.image}
@@ -74,11 +74,10 @@ const RecipeReviewCard: React.FC<Props> = ({ item, onRemoveBasket, onRemoveWishL
         onClick={handleGoToDetail}
         style={{ cursor: 'pointer' }}
       />
-
       <CardContent>
         <Typography>Qiymət: {item.price} ₼</Typography>
         <Typography>Məhsulun sayı: {item.stock}</Typography>
-        <Typography>Kateqoriya: {categoryName}</Typography>
+        <Typography>Kateqoriya: {item.category}</Typography>
         <div className="star">
           <span><FaStar /><FaStar /><FaStar /><FaStar /><FaStarHalfAlt /></span>
           <span>(4.5)</span>
@@ -87,7 +86,6 @@ const RecipeReviewCard: React.FC<Props> = ({ item, onRemoveBasket, onRemoveWishL
       </CardContent>
 
       <div className="fav-basket">
-        {/* Wishlist bölməsi */}
         {onRemoveWishList ? (
           <div onClick={() => onRemoveWishList(item)} className="fav" style={{ color: "white" }}>
             <IoHeart className="fav-icon" /> Bəyənməkdən çıxart!
@@ -98,7 +96,6 @@ const RecipeReviewCard: React.FC<Props> = ({ item, onRemoveBasket, onRemoveWishL
           </div>
         )}
 
-        {/* Basket bölməsi */}
         {onRemoveBasket ? (
           <div onClick={() => onRemoveBasket(item)} className="baskett" style={{ color: "white" }}>
             <SlBasket className="basket-icon" /> Səbətdən çıxart!

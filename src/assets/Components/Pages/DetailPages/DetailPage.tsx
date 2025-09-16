@@ -10,17 +10,29 @@ import { RootState } from '../../../redux/app/store';
 import { toggleBasket } from '../../../redux/features/basketSlice';
 import { SlBasket } from 'react-icons/sl';
 
-export const DetailPage = () => {
+interface ProductType {
+  id: string;
+  name: string;
+  brand?: string;
+  category?: string;
+  price: number;
+  stock?: number;
+  image?: string;
+  text?: string;
+}
+
+export const DetailPage: React.FC = () => {
   const dispatch = useDispatch();
   const { id } = useParams<{ id: string }>();
-  const [product, setProduct] = useState<any>(null);
+  const [product, setProduct] = useState<ProductType | null>(null);
   const [loading, setLoading] = useState(true);
   const [count, setCount] = useState(1);
   const [selectedSize, setSelectedSize] = useState('');
-  
+
   const user = useSelector((state: RootState) => state.auth);
-  const basketItems = user.id ? useSelector((state: RootState) => state.basket.itemsByUser[user.id] ?? []) : [];
-  const isBasket = basketItems.some((i) => i.id === product?.id);
+  const allBasketItems = useSelector((state: RootState) => state.basket.itemsByUser);
+  const basketItems: ProductType[] = user.id ? allBasketItems[user.id] ?? [] : [];
+  const isBasket = product ? basketItems.some((i) => i.id === product.id) : false;
 
   const sizes = ['15 ML', '30 ML', '50 ML', '100 ML'];
 
@@ -64,8 +76,8 @@ export const DetailPage = () => {
       <div className="detail-page">
         <div className="detail-sec">
           <ul style={{ display: 'flex', gap: '10px', alignItems: 'center', justifyContent: 'center', width: '26%' }}>
-            <li style={{color:'#555'}}>Ətirlər</li>
-            <li style={{display:'flex', alignItems:'center', gap:'10px'}}>
+            <li style={{ color: '#555' }}>Ətirlər</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <GoDotFill /> {product.name}
             </li>
           </ul>
@@ -82,47 +94,45 @@ export const DetailPage = () => {
                     <p className="product-subtitlee">Kateqoriya: {product.category}</p>
                     <p className="product-subtitlee">Brend: {product.brand}</p>
                   </div>
-                  <p style={{margin:'0', fontWeight:'600'}}>Ətir tərkibi:</p>
-                  <p className='product-subtitlee' style={{color:'#555'}}>{product.text}</p>
+                  <p style={{ margin: '0', fontWeight: '600' }}>Ətir tərkibi:</p>
+                  <p className="product-subtitlee" style={{ color: '#555' }}>{product.text}</p>
                 </div>
 
                 <p className="product-subtitle">Select your size:</p>
                 <div className="product-options">
-                  <div className="option-item">
-                    <form style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', justifyContent:'center' }}>
-                      {sizes.map((size) => (
-                        <label
-                          key={size}
-                          style={{
-                            padding: '8px 16px',
-                            borderRadius: '25px',
-                            border: selectedSize === size ? '1px solid white' : '1px solid black',
-                            backgroundColor: selectedSize === size ? 'black' : 'white',
-                            color: selectedSize === size ? 'white' : 'black',
-                            cursor: 'pointer',
-                            transition: 'all 0.3s ease',
-                            fontFamily: 'Montserrat',
-                            fontSize: '14px',
-                          }}
-                        >
-                          <input
-                            type="radio"
-                            name="size"
-                            value={size}
-                            checked={selectedSize === size}
-                            onChange={() => setSelectedSize(size)}
-                            style={{ display: 'none' }}
-                          />
-                          {size}
-                        </label>
-                      ))}
-                    </form>
-                  </div>
+                  <form style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                    {sizes.map((size) => (
+                      <label
+                        key={size}
+                        style={{
+                          padding: '8px 16px',
+                          borderRadius: '25px',
+                          border: selectedSize === size ? '1px solid white' : '1px solid black',
+                          backgroundColor: selectedSize === size ? 'black' : 'white',
+                          color: selectedSize === size ? 'white' : 'black',
+                          cursor: 'pointer',
+                          transition: 'all 0.3s ease',
+                          fontFamily: 'Montserrat',
+                          fontSize: '14px',
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="size"
+                          value={size}
+                          checked={selectedSize === size}
+                          onChange={() => setSelectedSize(size)}
+                          style={{ display: 'none' }}
+                        />
+                        {size}
+                      </label>
+                    ))}
+                  </form>
                 </div>
 
                 <div className="detail-buttons">
                   <div className="count-button">
-                    <button onClick={decrease}>-</button> <span style={{fontWeight:'600'}}>{count}</span> <button onClick={increase}>+</button>
+                    <button onClick={decrease}>-</button> <span style={{ fontWeight: '600' }}>{count}</span> <button onClick={increase}>+</button>
                   </div>
 
                   <div className={`baskett ${isBasket ? 'active' : ''}`} onClick={handleToggleBasket}>
